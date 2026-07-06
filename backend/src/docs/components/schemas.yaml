@@ -1,0 +1,126 @@
+# src/docs/components/schemas.yaml
+
+# This defines reusable data structures/models that your API uses
+components:
+  schemas:
+    # User entity - represents a user in your system
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: User unique identifier
+        email:
+          type: string
+          format: email
+          description: User email address
+        firstName:
+          type: string
+          description: User first name
+        lastName:
+          type: string
+          description: User last name
+        roleName:
+          type: string
+          enum: [admin, user, moderator]  # Restricts to these values only
+          description: User roleName
+        createdAt:
+          type: string
+          format: date-time
+          description: User creation timestamp
+        updatedAt:
+          type: string
+          format: date-time
+          description: User last update timestamp
+      required:  # These fields must be present
+        - id
+        - email
+        - firstName
+        - lastName
+        - roleName
+        - createdAt
+        - updatedAt
+      example:  # Shows what actual data looks like
+        id: "123e4567-e89b-12d3-a456-426614174000"
+        email: "john.doe@example.com"
+        firstName: "John"
+        lastName: "Doe"
+        roleName: "user"
+        createdAt: "2023-01-01T00:00:00.000Z"
+        updatedAt: "2023-01-01T00:00:00.000Z"
+
+    # Request body for creating users
+    CreateUserRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          description: User email address
+        firstName:
+          type: string
+          description: User first name
+        lastName:
+          type: string
+          description: User last name
+        password:
+          type: string
+          minLength: 8  # Validation rule
+          description: User password (minimum 8 characters)
+        roleName:
+          type: string
+          enum: [admin, user, moderator]
+          description: User roleName
+      required:
+        - email
+        - firstName
+        - lastName
+        - password
+      example:
+        email: "john.doe@example.com"
+        firstName: "John"
+        lastName: "Doe"
+        password: "securePassword123"
+        roleName: "user"
+
+    Error:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string
+      required:
+        - code
+        - message
+
+    # Pagination response wrapper
+    # PaginatedResponse:
+    #   type: object
+    #   properties:
+    #     data:
+    #       type: array
+    #       items: {}  # Can be any type
+    #     pagination:
+    #       type: object
+    #       properties:
+    #         _page:
+    #           type: integer
+    #           minimum: 1
+    #         _limit:
+    #           type: integer
+    #           minimum: 1
+    #           maximum: 100
+    #         total:
+    #           type: integer
+    #           minimum: 0
+    #         totalPages:
+    #           type: integer
+    #           minimum: 0
+    #       required:
+    #         - _page
+    #         - _limit
+    #         - total
+    #         - totalPages

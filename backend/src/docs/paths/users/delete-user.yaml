@@ -1,0 +1,19 @@
+
+deleteUser:
+  tags:
+    - Users
+  summary: Delete user
+  description: Permanently delete a user account
+  parameters:
+    - $ref: '#/components/parameters/UserId'
+  responses:
+    '204':
+      $ref: '#/components/responses/NoContent'  # No body returned
+    '404':
+      $ref: '#/components/responses/NotFound'
+    '403':
+      $ref: '#/components/responses/Forbidden'  # Can't delete yourself
+    '500':
+      $ref: '#/components/responses/InternalServerError'
+  security:
+    - bearerAuth: []

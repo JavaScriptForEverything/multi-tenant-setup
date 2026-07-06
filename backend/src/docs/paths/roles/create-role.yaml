@@ -1,0 +1,53 @@
+  # POST /api/roleNames - Create new roleName
+  createRole:
+      tags:
+        - Roles
+      summary: Create a new roleName
+      description: Create a new roleName account in the system
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUserRequest'  # Reusing schema
+            example:
+              email: "jane.doe@example.com"
+              firstName: "Jane"
+              lastName: "Doe"
+              password: "securePassword123"
+              roleName: "roleName"
+      responses:
+        '201':
+          description: Role created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/Role'
+              example:
+                message: "Role created successfully"
+                data:
+                  id: "456e7890-e89b-12d3-a456-426614174000"
+                  email: "jane.doe@example.com"
+                  firstName: "Jane"
+                  lastName: "Doe"
+                  roleName: "user"
+                  createdAt: "2023-01-02T00:00:00.000Z"
+                  updatedAt: "2023-01-02T00:00:00.000Z"
+
+                  
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'  # Email already exists
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - bearerAuth: []
+

@@ -1,0 +1,38 @@
+updateRole:
+  tags:
+    - Roles
+  summary: Update user
+  description: Update an existing user's information
+  parameters:
+    - $ref: '#/components/parameters/UserId'
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/UpdateUserRequest'
+  responses:
+    '200':
+      description: User updated successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              data:
+                $ref: '#/components/schemas/User'
+    '400':
+      $ref: '#/components/responses/BadRequest'
+    '404':
+      $ref: '#/components/responses/NotFound'
+    '409':
+      $ref: '#/components/responses/Conflict'
+    '422':
+      $ref: '#/components/responses/ValidationError'
+    '500':
+      $ref: '#/components/responses/InternalServerError'
+  security:
+    - bearerAuth: []
+

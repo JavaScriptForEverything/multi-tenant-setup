@@ -1,0 +1,87 @@
+full ERP + HRM + Accounting + Inventory + POS system.
+
+
+To get unmodified files from this date: sep-30
+
+	- https://github.com/JavaScriptForEverything/bizlyne-9am/blob/c86be28fc7fa6ec5cc583ce10669c06734469a55/src/app/modules/user/user.controller.ts
+
+
+
+database connection problem:
+	- start database from docker-compase not globally
+
+			$ yarn dev 																	: => Failed because need related config
+
+			$ docker compose up -d
+			$ docker compose logs -f backend_svc
+
+
+
+/api/module-groups 				: Simplest api	
+/api/audits 							: Handles dynamic modules registering
+
+
+
+Note:
+	- every module must have 'name' property so that audit can populate that property
+
+
+Zod:
+	- use all operation, body, query, params.
+
+
+Todo
+	- Do we handle population in hook globally or in controller conditionally via params ?
+	- start from module 'module'
+			. api typescript,
+			. audit logs
+			. dynamic regiser allows populate in hooks
+
+
+
+
+
+
+
+
+- Make apiFeatues function flowless, to search nested object/arrayObjec/objectId
+
+
+
+frontend: nextjs: mydomain.com
+backed: api.mydomain.com
+dashboard: admin.mydomain
+
+  - bulk operation: curd
+  - soft vs hard delete 
+  - store files in folder per user
+  - database backup
+  - api keys 
+  - multiple payments
+  - accessToken refreshToken
+  - 
+
+dynamic theme for frontend: 
+  - understand color theory 
+  -
+
+
+
+- Every bulk operation (create / update / delete) should be wrapped in your standard runInTransaction() helper.	
+- Use mongoose middleware or add fields before bulk operation.
+
+For bulk operations, middleware does not run automatically unless you implement:
+
+schema.pre('insertMany')
+
+schema.pre('bulkWrite')
+
+Or manually inject fields before each operation (recommended for clarity).
+
+
+
+
+
+Problems:
+	- restore not working without providing optional metadata object, maybe same for others too.
+	- on restoreById: deletedBy not deleted

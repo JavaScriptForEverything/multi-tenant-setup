@@ -1,0 +1,24 @@
+
+# components:
+  parameters:
+    # Common query parameters for pagination
+    Page:
+      name: _page
+      in: query               # path (/user/{path}) | query (?_page=1) | header (Authorization: bearer {token}) | cookie (setCookie: token)
+      description: Page number for pagination (starts from 1)
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+        example: 1
+        # format: int32
+        # enum: [1, 2, 3, 4, 5]  # Example values for pagination
+
+      examples:                     # for multiple example values
+        basic:                      # any value as label
+          value: 1                  # property value
+          # summary: First page     # Custom label than the default one
+        advanced:
+          value: 2
+          summary: Second page

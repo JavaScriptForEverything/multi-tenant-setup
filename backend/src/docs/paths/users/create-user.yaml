@@ -1,0 +1,57 @@
+  # POST /api/users - Create new user
+  createUser:
+      tags:
+        - Users
+      summary: Create a new user
+      description: Create a new user account in the system
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUserRequest'  # Reusing schema
+            example:
+              email: "jane.doe@example.com"
+              firstName: "Jane"
+              lastName: "Doe"
+              password: "securePassword123"
+              roleName: "user"
+      responses:
+        '201':
+          description: User created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/User'
+              # example:
+              #   message: "User created successfully"
+              #   data:
+              #     id: "456e7890-e89b-12d3-a456-426614174000"
+              #     email: "jane.doe@example.com"
+              #     firstName: "Jane"
+              #     lastName: "Doe"
+              #     roleName: "user"
+                  # createdAt: "2023-01-02T00:00:00.000Z"
+                  # updatedAt: "2023-01-02T00:00:00.000Z"
+
+              examples:
+                body:
+                  summary: Successful User Creation
+                  externalValue: '#/components/examples/create-user-response.json'
+                  
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'  # Email already exists
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - bearerAuth: []
+

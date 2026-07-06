@@ -1,0 +1,57 @@
+# /src/docs/paths/users/get-users.yaml
+getUsers:
+  tags:
+    - Users  # Groups endpoints in Swagger UI
+  summary: Get all users  # Short description
+  description: Retrieve a paginated list of all users with optional filtering
+  # Reusing parameters from components
+  parameters:
+    - $ref: '#/components/parameters/Page'
+    - $ref: '#/components/parameters/Limit'
+    - $ref: '#/components/parameters/Search'
+    - $ref: '#/components/parameters/SortBy'
+    - $ref: '#/components/parameters/SortOrder'
+    # Inline parameter example
+    - name: roleName
+      in: query
+      required: false
+      description: Filter users by roleName
+      schema:
+        type: string
+        enum: [admin, user, moderator]
+  responses:
+    '200':
+      description: Successful response with user list
+      content:
+        application/json:
+          schema:
+            allOf:  # Combines schemas
+              - $ref: '#/components/schemas/PaginatedResponse'
+              - type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/User'
+          example:
+            data:
+              - id: "123e4567-e89b-12d3-a456-426614174000"
+                email: "john.doe@example.com"
+                firstName: "John"
+                lastName: "Doe"
+                roleName: "user"
+                createdAt: "2023-01-01T00:00:00.000Z"
+                updatedAt: "2023-01-01T00:00:00.000Z"
+            pagination:
+              page: 1
+              limit: 10
+              total: 1
+              totalPages: 1
+    '400':
+      $ref: '#/components/responses/BadRequest'  # Reusing response
+    '401':
+      $ref: '#/components/responses/Unauthorized'
+    '500':
+      $ref: '#/components/responses/InternalServerError'
+  security:  # Requires authentication
+    - bearerAuth: []

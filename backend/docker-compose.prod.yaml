@@ -1,0 +1,77 @@
+# docker-compose.prod.yaml
+services:
+  # ---------- MongoDB Replica Set ----------
+  mongo_svc:
+    image: mongo:7.0
+    container_name: mongo_container
+    restart: always
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27027:27017"
+    volumes:
+      - mongo_svc_data:/data/db
+    networks:
+      - mern_network
+  
+  # ---------- Replica Set Initializer ----------
+  mongo_rs_initiator:
+    image: mongo:7.0
+    container_name: mongo_rs_initiator
+    depends_on:
+      - mongo_svc
+    restart: "no"
+    networks:
+      - mern_network
+    entrypoint: >
+      bash -c "
+        sleep 5 &&
+        mongosh --host mongo_svc:27017 --eval '
+          rs.initiate({
+            _id: \"rs0\",
+            members: [
+              { _id: 0, host: \"mongo_svc:27017\" }
+            ]
+          });
+          rs.status();
+        '
+      "
+  
+  # ---------- Backend ----------
+  backend_svc:
+    build: 
+      context: .
+      target: prod 	# Dockerfile's prod build
+    container_name: backend_container
+    restart: always
+    working_dir: /app
+    env_file:
+      - .env.prod
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      DATABASE_URL_DEVELOPMENT: "mongodb://mongo_svc:27017/my-erp?replicaSet=rs0"
+      DATABASE_URL_PRODUCTION: "mongodb://mongo_svc:27017/my-erp?replicaSet=rs0"
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+      - uploads_volume:/app/upload
+    depends_on:
+      - mongo_rs_initiator
+    networks:
+      - mern_network
+
+# ---------- Volumes ----------
+volumes:
+  mongo_svc_data:
+  uploads_volume:
+
+# ---------- Network ----------
+networks:
+  mern_network:
+    driver: bridge
+
+
+# $ docker compose -f ./docker-compose.prod.yaml up -d --build 
+# $ docker compose logs -f backend_svc
+

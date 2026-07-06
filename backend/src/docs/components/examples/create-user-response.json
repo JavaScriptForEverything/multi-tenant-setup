@@ -1,0 +1,7 @@
+{
+  "name": "riajul islam",
+  "email": "riajul@gmail.com",
+  "password": "{{password}}",
+  "confirmPassword" : "{{password}}",
+  "avatar" : "{{avatar}}"
+}

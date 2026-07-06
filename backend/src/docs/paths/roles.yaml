@@ -1,0 +1,36 @@
+# src/docs/paths/roleNames.yaml
+
+paths:
+  # GET /api/roleNames - List all roleNames
+  /api/roleNames:
+    get:
+      tags:                               # put here so that ui by default get correct group, before reference works
+        - Roles
+      $ref: '#/paths/getRoles'             # => Success : 
+
+
+    # POST /api/roleNames - Create new user
+    post:
+      tags:
+        - Roles
+      $ref: '#/paths/createRole'  # Reusing create user endpoint
+
+
+  /api/roleNames/{id}:
+    # GET /api/roleNames/:id - Get specific user
+    get:
+      tags:
+        - Roles
+      $ref: '#/paths/getRole'  # Reusing get user endpoint
+
+    # PATCH /api/roleNames/:id - Update roleName
+    patch:
+      tags:
+        - Roles
+      $ref: '#/paths/updateRole'  # Reusing update user endpoint
+
+    # DELETE /api/roleNames/:id - Delete user
+    delete:
+      tags:
+        - Roles
+      $ref: '#/paths/deleteRole'  # Reusing delete user endpoint

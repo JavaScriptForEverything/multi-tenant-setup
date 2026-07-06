@@ -1,0 +1,37 @@
+# src/docs/paths/users.yaml
+# This defines the actual API endpoints/routes
+
+paths:
+  # GET /api/users - List all users
+  /api/users:
+    get:
+      tags:                               # put here so that ui by default get correct group, before reference works
+        - Users
+      $ref: '#/paths/getUsers'             # => Success : 
+
+
+    # POST /api/users - Create new user
+    post:
+      tags:
+        - Users
+      $ref: '#/paths/createUser'  # Reusing create user endpoint
+
+
+  /api/users/{id}:
+    # GET /api/users/:id - Get specific user
+    get:
+      tags:
+        - Users
+      $ref: '#/paths/getUser'  # Reusing get user endpoint
+
+    # PATCH /api/users/:id - Update user
+    patch:
+      tags:
+        - Users
+      $ref: '#/paths/updateUser'  # Reusing update user endpoint
+
+    # DELETE /api/users/:id - Delete user
+    delete:
+      tags:
+        - Users
+      $ref: '#/paths/deleteUser'  # Reusing delete user endpoint
